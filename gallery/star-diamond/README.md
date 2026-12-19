@@ -13,7 +13,7 @@ Five rows grow from one star to five and shrink back to one. The original progra
 From the repository root, substitute your interpreter command for `tesusabi`. The program imports `core` and needs Console permission to print.
 
 ```sh
-tesusabi samples/star-diamond/star-diamond.tsb --module-dir stdlib --grant-console
+tesusabi gallery/star-diamond/star-diamond.tsb --module-dir stdlib --grant-console
 ```
 
 Console output (stderr)

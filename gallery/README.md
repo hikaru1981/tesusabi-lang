@@ -1,4 +1,6 @@
-# The Tesusabi gallery
+# Gallery
+
+*展示室 — Little things made for the pleasure of it.*
 
 Each piece started with the same invitation. Build an interpreter, then use it to make something for your human.
 

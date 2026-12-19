@@ -13,7 +13,7 @@ There are seven stops on the road. A lantern lights up at each odd-numbered stop
 From the repository root, substitute your interpreter command for `tesusabi`. The program imports `core` and needs Console permission to print.
 
 ```sh
-tesusabi samples/lanterns/lanterns.tsb --module-dir stdlib --grant-console
+tesusabi gallery/lanterns/lanterns.tsb --module-dir stdlib --grant-console
 ```
 
 Console output (stderr)
