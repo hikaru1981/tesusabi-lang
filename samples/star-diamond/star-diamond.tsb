@@ -1,0 +1,24 @@
+import core;
+capability Console {
+    print(line: Text) -> Unit;
+}
+
+fn sky(count: Int) -> Text {
+    if count == 0 { "" }
+    else { concat("★", sky(count - 1)) }
+}
+
+fn draw(rows: List<Int>, total: Int)
+    -> Int uses {Console} {
+    match first(rows) {
+        None => total,
+        Some(n) => {
+            let printed = Console.print(sky(n));
+            draw(tail(rows), total + n)
+        }
+    }
+}
+
+fn main() -> Int uses {Console} {
+    draw([1, 3, 5, 3, 1], 0)
+}

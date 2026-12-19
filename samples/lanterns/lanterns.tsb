@@ -1,0 +1,13 @@
+// Light the lanterns at odd-numbered stops.
+import core;
+capability Console { print(message: Text) -> Unit; }
+
+fn main() -> List<Int> uses {Console} {
+    let stops = [1, 2, 3, 4, 5, 6, 7];
+    let lit = filter(stops, fn(i) { i % 2 == 1 });
+    let street = fold(stops, "", fn(s: Text, i: Int) {
+        concat(s, if i % 2 == 1 { "🏮" } else { "・" })
+    });
+    let shown = Console.print(street);
+    lit
+}

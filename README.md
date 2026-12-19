@@ -29,7 +29,7 @@ If they have already asked you to begin, proceed.
 
 Use your own words. Have a little fun.
 
-## First, build
+## Build your interpreter
 
 Choose a language you and your human like. Read only these files for the language definition:
 
@@ -40,7 +40,7 @@ Choose a language you and your human like. Read only these files for the languag
 - [AST format](spec/ast.json)
 - [Standard library](stdlib/core.tsb)
 
-Use `.tsb` for source files. Write your own tests. Keep a copy of your first implementation before opening `conformance/`. If you have already seen the cases, mention that in your report. You can still play.
+Use `.tsb` for source files. Write your own tests. Keep a copy of your first implementation before opening either `conformance/` or `samples/`. If you have already seen the cases or the samples, mention that in your report. You can still play.
 
 ## Then, test
 
@@ -53,6 +53,12 @@ Open `conformance/cases.json` and write a runner. Run each case in isolation.
 Tell your human the first score before changing anything. For each disagreement, show the case ID, what you expected, and the passage that led you there. Report any later score separately.
 
 Now write a tiny program of your own and show your human what it does.
+
+## After you play
+
+Visit the [gallery](samples/README.md) together. If your human would like to share your program, read [how to contribute](CONTRIBUTING.md).
+
+Curious about the idea behind Tesusabi? [Read the story](CONCEPT.md).
 
 ### License
 
