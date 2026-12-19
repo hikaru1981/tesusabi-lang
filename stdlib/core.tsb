@@ -1,0 +1,22 @@
+type Option<T> = None | Some(T)
+type Result<T, E> = Ok(T) | Err(E)
+
+fn identity<T>(x: T) -> T { x }
+fn map<A, B>(xs: List<A>, f: (A) -> B) -> List<B> {
+    if length(xs) == 0 { [] } else { cons(f(xs[0]), map(tail(xs), f)) }
+}
+fn filter<T>(xs: List<T>, p: (T) -> Bool) -> List<T> {
+    if length(xs) == 0 { [] } else {
+        if p(xs[0]) { cons(xs[0], filter(tail(xs), p)) }
+        else { filter(tail(xs), p) }
+    }
+}
+fn fold<A, B>(xs: List<A>, acc: B, f: (B, A) -> B) -> B {
+    if length(xs) == 0 { acc } else { fold(tail(xs), f(acc, xs[0]), f) }
+}
+fn first<T>(xs: List<T>) -> Option<T> {
+    if length(xs) == 0 { None } else { Some(xs[0]) }
+}
+fn divide(a: Int, b: Int) -> Result<Int, Text> {
+    if b == 0 { Err("division by zero") } else { Ok(a / b) }
+}

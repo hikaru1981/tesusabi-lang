@@ -1,0 +1,31 @@
+(* Tesusabi 0.1. UTF-8; grammar and types.md, semantics.md, runtime.md are normative. *)
+program = { declaration } EOF ;
+declaration = binding | "fn" name generics signature block
+            | "type" name generics "=" (recordType | constructor { "|" constructor }) [ ";" ]
+            | "capability" name "{" { name signature ";" } "}"
+            | "import" name ";" ;
+generics = [ "<" seq(name) ">" ] ;
+constructor = name [ "(" seq(type) ")" ] ;
+signature = "(" seq(param) ")" "->" type effects ;
+param = name ":" type ;
+effects = [ "uses" "{" seq(name) "}" ] ;
+type = base | "List" "<" type ">" | recordType
+     | name [ "<" seq(type) ">" ] | "(" seq(type) ")" "->" type effects ;
+base = "Int" | "Real" | "Bool" | "Text" | "Unit" ;
+recordType = "{" seq(name ":" type) "}" ;
+binding = "let" name [ ":" type ] "=" expr ";" ;
+block = "{" { binding } expr "}" ;
+expr = atom { postfix | binary expr } ;
+postfix = "." name | "(" seq(expr) ")" | "[" expr "]" ;
+atom = literal | name | "(" expr ")" | block | [ "record" ] "{" seq(name ":" expr) "}"
+     | "[" seq(expr) "]" | unary expr
+     | "if" expr block "else" block
+     | "match" expr "{" seq(pattern "=>" expr) "}"
+     | "fn" "(" seq(name [ ":" type ]) ")" [ "->" type ] effects block ;
+pattern = "_" | name [ "(" seq(name | "_") ")" ] | integer | string | "true" | "false" ;
+literal = integer | real | string | "true" | "false" | "(" ")" ;
+unary = "-" | "!" ;
+binary = "||" | "&&" | "==" | "!=" | "<" | ">" | "<=" | ">=" | "+" | "-" | "*" | "/" | "%" ;
+(* seq(X) = [ X { "," X } [ "," ] ]; meta-notation, not a literal nonterminal. *)
+(* name: [A-Za-z_][A-Za-z_0-9]* excluding reserved words. *)
+(* integer: [0-9]+; real: [0-9]+\.[0-9]+; string: JSON string, Unicode scalar values only. *)

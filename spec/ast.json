@@ -1,0 +1,29 @@
+{
+  "format": "Tesusabi AST 0.1, JSON tagged arrays; fields after tag as below. * is a JSON array of zero or more items; ? is item or null. Effects are unique sorted names. Program is declaration*.",
+  "aliases": {"param": "[name,type?]", "field<X>": "[name,X]", "constructor": "[name,type*]", "method": "[name,param*,type]", "arm": "[pattern,expr]"},
+  "declaration": {
+    "let": ["name","type?","expr"],
+    "fn": ["name","name*","param*","type","effects","block"],
+    "alias": ["name","name*","type"],
+    "variant": ["name","name*","constructor*"],
+    "cap": ["name","method*"],
+    "import": ["name"]
+  },
+  "type": {"atom": "one of Int Real Bool Text Unit as a string, not a tagged array", "List": ["type"], "record": ["field<type>* (sorted by name)"], "fun": ["type*","type","effects"], "named": ["name","type*"]},
+  "expr": {
+    "lit": ["base type string","JSON primitive matching type"],
+    "ref": ["name"],
+    "block": ["let*","expr"],
+    "if": ["expr","block","block"],
+    "lambda": ["param*","type?","effects","block"],
+    "list": ["expr*"],
+    "record": ["field<expr>* (source order)"],
+    "field": ["expr","name"],
+    "index": ["expr","expr"],
+    "call": ["expr","expr*"],
+    "un": ["unary operator","expr"],
+    "bin": ["binary operator","expr","expr"],
+    "match": ["expr","arm*"]
+  },
+  "pattern": {"wild": [], "bare": ["name"], "ctor": ["name","binder name or _ *"], "literal": ["lit expression"]}
+}

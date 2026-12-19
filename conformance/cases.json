@@ -1,0 +1,811 @@
+[
+  {
+    "id": "initial-valid-01",
+    "source": "fn main()->Int { 2+3*4 }",
+    "expected": 14
+  },
+  {
+    "id": "initial-valid-02",
+    "source": "fn main()->Int { (2+3)*4 }",
+    "expected": 20
+  },
+  {
+    "id": "initial-valid-03",
+    "source": "fn main()->Int { -7/3 }",
+    "expected": -2
+  },
+  {
+    "id": "initial-valid-04",
+    "source": "fn main()->Int { -7%3 }",
+    "expected": -1
+  },
+  {
+    "id": "initial-valid-05",
+    "source": "fn main()->Int { 7%-3 }",
+    "expected": 1
+  },
+  {
+    "id": "initial-valid-06",
+    "source": "fn main()->Int { 999999999999999999999+1 }",
+    "expected": 1000000000000000000000
+  },
+  {
+    "id": "initial-valid-07",
+    "source": "fn main()->Bool { false && (1/0==0) }",
+    "expected": false
+  },
+  {
+    "id": "initial-valid-08",
+    "source": "fn main()->Bool { true || (1/0==0) }",
+    "expected": true
+  },
+  {
+    "id": "initial-valid-09",
+    "source": "fn main()->Int { if true { 4 } else { 1/0 } }",
+    "expected": 4
+  },
+  {
+    "id": "initial-valid-10",
+    "source": "fn main()->Text { \"日本語\" }",
+    "expected": "日本語"
+  },
+  {
+    "id": "initial-valid-11",
+    "source": "fn main()->Unit { () }",
+    "expected": null
+  },
+  {
+    "id": "initial-valid-12",
+    "source": "fn main()->Bool { !false && 1<=2 }",
+    "expected": true
+  },
+  {
+    "id": "initial-valid-13",
+    "source": "let x=3; let y:Int=x+4; fn main()->Int { let z=y*2; z }",
+    "expected": 14
+  },
+  {
+    "id": "initial-valid-14",
+    "source": "fn f(x:Int)->Int { x+1 } fn main()->Int { f(4) }",
+    "expected": 5
+  },
+  {
+    "id": "initial-valid-15",
+    "source": "fn main()->Int { f(4) } fn f(x:Int)->Int { x+1 }",
+    "expected": 5
+  },
+  {
+    "id": "initial-valid-16",
+    "source": "fn f(n:Int)->Int { if n<=1 { 1 } else { n*f(n-1) } } fn main()->Int { f(10) }",
+    "expected": 3628800
+  },
+  {
+    "id": "initial-valid-17",
+    "source": "fn even(n:Int)->Bool { if n==0 { true } else { odd(n-1) } } fn odd(n:Int)->Bool { if n==0 { false } else { even(n-1) } } fn main()->Bool { even(8) }",
+    "expected": true
+  },
+  {
+    "id": "initial-valid-18",
+    "source": "// comment\nfn main()->Bool { ()==() }",
+    "expected": true
+  },
+  {
+    "id": "initial-invalid-01",
+    "source": "fn main()->Int { @ }",
+    "error": "lex"
+  },
+  {
+    "id": "initial-invalid-02",
+    "source": "fn main()->Int { 1",
+    "error": "parse"
+  },
+  {
+    "id": "initial-invalid-03",
+    "source": "fn main()->Int { let x=1; x=2 }",
+    "error": "parse"
+  },
+  {
+    "id": "initial-invalid-04",
+    "source": "fn main()->Int { true }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-05",
+    "source": "fn main()->Int { true+1 }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-06",
+    "source": "fn main()->Int { if 1 { 2 } else { 3 } }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-07",
+    "source": "fn main()->Int { if true { 2 } else { false } }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-08",
+    "source": "fn main()->Int { if true { 2 } else { missing } }",
+    "error": "name"
+  },
+  {
+    "id": "initial-invalid-09",
+    "source": "fn main()->Bool { 1==true }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-10",
+    "source": "fn main()->Int { missing }",
+    "error": "name"
+  },
+  {
+    "id": "initial-invalid-11",
+    "source": "fn main()->Int { let x=1; let x=2; x }",
+    "error": "name"
+  },
+  {
+    "id": "initial-invalid-12",
+    "source": "fn f(x:Int,x:Int)->Int { x } fn main()->Int { f(1,2) }",
+    "error": "name"
+  },
+  {
+    "id": "initial-invalid-13",
+    "source": "fn f(x:Int)->Int { x } fn main()->Int { f() }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-14",
+    "source": "fn f(x:Int)->Int { x } fn main()->Int { f(false) }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-15",
+    "source": "let x=f(); fn f()->Int { 1 } fn main()->Int { x }",
+    "error": "name"
+  },
+  {
+    "id": "initial-invalid-16",
+    "source": "fn f()->Int { 1 }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-17",
+    "source": "fn main(x:Int)->Int { x }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-18",
+    "source": "fn main()->Int { 1/0 }",
+    "error": "runtime"
+  },
+  {
+    "id": "initial-invalid-19",
+    "source": "fn main()->Int { let x:Bool=1; 2 }",
+    "error": "type"
+  },
+  {
+    "id": "initial-invalid-20",
+    "source": "fn main()->Text { \"\\q\" }",
+    "error": "parse"
+  },
+  {
+    "id": "initial-invalid-21",
+    "source": "fn main()->Text { \"\\ud800\" }",
+    "error": "parse"
+  },
+  {
+    "id": "initial-invalid-22",
+    "source": "fn main()->Int { 1 } fn main()->Int { 2 }",
+    "error": "name"
+  },
+  {
+    "id": "extension-value-01",
+    "source": "fn main()->Real { 1.25*2.0 }",
+    "expected": 2.5
+  },
+  {
+    "id": "extension-value-02",
+    "source": "fn main()->Real { -4.5/2.0 }",
+    "expected": -2.25
+  },
+  {
+    "id": "extension-value-03",
+    "source": "fn main()->Bool { 1.0<2.0 }",
+    "expected": true
+  },
+  {
+    "id": "extension-value-04",
+    "source": "fn main()->Bool { 1.0==1.0 }",
+    "expected": true
+  },
+  {
+    "id": "extension-value-05",
+    "source": "fn main()->Real { 0.1+0.2 }",
+    "expected": 0.30000000000000004
+  },
+  {
+    "id": "extension-value-06",
+    "source": "fn main()->List<Int> { [1,2,3] }",
+    "expected": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "extension-value-07",
+    "source": "fn main()->List<Int> { [] }",
+    "expected": []
+  },
+  {
+    "id": "extension-value-08",
+    "source": "fn main()->Int { [10,20][1] }",
+    "expected": 20
+  },
+  {
+    "id": "extension-value-09",
+    "source": "fn main()->List<List<Bool>> { [[true],[]] }",
+    "expected": [
+      [
+        true
+      ],
+      []
+    ]
+  },
+  {
+    "id": "extension-value-10",
+    "source": "fn main()->Bool { [1,2]==[1,2] }",
+    "expected": true
+  },
+  {
+    "id": "extension-value-11",
+    "source": "fn main()->Int { length([4,5]) }",
+    "expected": 2
+  },
+  {
+    "id": "extension-value-12",
+    "source": "fn main()->List<Int> { cons(1,[2,3]) }",
+    "expected": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "extension-value-13",
+    "source": "fn main()->List<Int> { tail([1]) }",
+    "expected": []
+  },
+  {
+    "id": "extension-value-14",
+    "source": "fn main()->Text { toText(-123) }",
+    "expected": "-123"
+  },
+  {
+    "id": "extension-value-15",
+    "source": "fn main()->Text { concat(\"a\",\"雪\") }",
+    "expected": "a雪"
+  },
+  {
+    "id": "extension-value-16",
+    "source": "fn main()->{x:Int,y:Text} { {y:\"v\",x:7} }",
+    "expected": {
+      "x": 7,
+      "y": "v"
+    }
+  },
+  {
+    "id": "extension-value-17",
+    "source": "fn main()->Int { record {x:4}.x }",
+    "expected": 4
+  },
+  {
+    "id": "extension-value-18",
+    "source": "fn main()->Bool { {x:1,y:true}=={y:true,x:1} }",
+    "expected": true
+  },
+  {
+    "id": "extension-value-19",
+    "source": "fn main()->Int { { let p={x:3}; p.x } }",
+    "expected": 3
+  },
+  {
+    "id": "extension-value-20",
+    "source": "fn main()->{} { record {} }",
+    "expected": {}
+  },
+  {
+    "id": "extension-value-21",
+    "source": "fn main()->Int { (fn(x){x+1})(8) }",
+    "expected": 9
+  },
+  {
+    "id": "extension-value-22",
+    "source": "fn main()->Bool { match true { true=>true,false=>false } }",
+    "expected": true
+  },
+  {
+    "id": "extension-value-23",
+    "source": "fn main()->Int { match 3 { 2=>5,n=>n+1 } }",
+    "expected": 4
+  },
+  {
+    "id": "extension-value-24",
+    "source": "fn main()->Int { match \"x\" { \"x\"=>1,_=>0 } }",
+    "expected": 1
+  },
+  {
+    "id": "extension-invalid-01",
+    "source": "fn main()->Real { 1+1.0 }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-02",
+    "source": "fn main()->Int { 1.0 }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-03",
+    "source": "fn main()->Real { 1.0%2.0 }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-04",
+    "source": "fn main()->Real { 1.0/0.0 }",
+    "error": "runtime"
+  },
+  {
+    "id": "extension-invalid-05",
+    "source": "fn main()->List<Int> { [1,false] }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-06",
+    "source": "fn main()->Int { [1][true] }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-07",
+    "source": "fn main()->Int { [1][-1] }",
+    "error": "runtime"
+  },
+  {
+    "id": "extension-invalid-08",
+    "source": "fn main()->Int { [1][1] }",
+    "error": "runtime"
+  },
+  {
+    "id": "extension-invalid-09",
+    "source": "fn main()->Int { let xs=[]; 1 }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-10",
+    "source": "fn main()->Int { tail([1])[0] }",
+    "error": "runtime"
+  },
+  {
+    "id": "extension-invalid-11",
+    "source": "fn main()->List<Int> { tail([]) }",
+    "error": "runtime"
+  },
+  {
+    "id": "extension-invalid-12",
+    "source": "fn main()->Int { 1.x }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-13",
+    "source": "fn main()->Int { {x:1}.y }",
+    "error": "name"
+  },
+  {
+    "id": "extension-invalid-14",
+    "source": "fn main()->Int { {x:1,x:2}.x }",
+    "error": "name"
+  },
+  {
+    "id": "extension-invalid-15",
+    "source": "fn main()->{x:Int} { {x:true} }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-16",
+    "source": "fn main()->Int { (fn(x){x})(true) }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-17",
+    "source": "fn main()->Int { 1(2) }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-18",
+    "source": "fn main()->Bool { (fn(x:Int){x})==(fn(x:Int){x}) }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-19",
+    "source": "fn main()->Int { match true { true=>1 } }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-20",
+    "source": "fn main()->Int { match 2 { 2=>1 } }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-21",
+    "source": "fn main()->Int { match true { _=>1,true=>2 } }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-22",
+    "source": "fn main()->Int { match true { true=>1,true=>2,_=>3 } }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-23",
+    "source": "fn main()->Int { match true { true=>1,false=>false } }",
+    "error": "type"
+  },
+  {
+    "id": "extension-invalid-24",
+    "source": "fn main()->Int { let f=fn(x){x(x)}; 1 }",
+    "error": "type"
+  },
+  {
+    "id": "generic-identity",
+    "source": "fn id<T>(x:T)->T{x} fn main()->Text{let n=id(1); id(\"x\")}",
+    "expected": "x"
+  },
+  {
+    "id": "generic-record",
+    "source": "type Box<T> = { value:T }; fn get<T>(b:Box<T>)->T{b.value} fn main()->Int{get({value:9})}",
+    "expected": 9
+  },
+  {
+    "id": "variant-payload",
+    "source": "type Option<T> = None | Some(T); fn main()->Option<Int>{Some(5)}",
+    "expected": {
+      "tag": "Some",
+      "args": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "variant-nullary",
+    "source": "type Option<T> = None | Some(T); fn main()->Option<Int>{None}",
+    "expected": {
+      "tag": "None",
+      "args": []
+    }
+  },
+  {
+    "id": "variant-match",
+    "source": "type Option<T> = None | Some(T); fn main()->Int{match Some(7){None=>0,Some(n)=>n}}",
+    "expected": 7
+  },
+  {
+    "id": "variant-multi",
+    "source": "type Pair = P(Int,Text); fn main()->Text{match P(7,\"a\"){P(_,s)=>s}}",
+    "expected": "a"
+  },
+  {
+    "id": "variant-recursive",
+    "source": "type Tree<T> = Leaf(T) | Branch(Tree<T>,Tree<T>); fn sum(t:Tree<Int>)->Int{match t {Leaf(n)=>n,Branch(l,r)=>sum(l)+sum(r)}} fn main()->Int{sum(Branch(Leaf(2),Leaf(3)))}",
+    "expected": 5
+  },
+  {
+    "id": "higher-order",
+    "source": "fn twice(f:(Int)->Int,x:Int)->Int{f(f(x))} fn main()->Int{twice(fn(x){x+1},4)}",
+    "expected": 6
+  },
+  {
+    "id": "closure-capture",
+    "source": "fn main()->Int{let n=10; let f=fn(x:Int)->Int{x+n}; f(3)}",
+    "expected": 13
+  },
+  {
+    "id": "closure-return",
+    "source": "fn make(n:Int)->(Int)->Int{fn(x:Int){x+n}} fn main()->Int{make(4)(3)}",
+    "expected": 7
+  },
+  {
+    "id": "generic-higher-order",
+    "source": "fn apply<A,B>(f:(A)->B,x:A)->B{f(x)} fn main()->Bool{apply(fn(n:Int){n>2},4)}",
+    "expected": true
+  },
+  {
+    "id": "tail-100k",
+    "source": "fn loop(n:Int,a:Int)->Int{if n==0{a}else{loop(n-1,a+1)}} fn main()->Int{loop(100000,0)}",
+    "expected": 100000
+  },
+  {
+    "id": "tail-mutual",
+    "source": "fn even(n:Int)->Bool{if n==0{true}else{odd(n-1)}} fn odd(n:Int)->Bool{if n==0{false}else{even(n-1)}} fn main()->Bool{even(100001)}",
+    "expected": false
+  },
+  {
+    "id": "stdlib-map",
+    "source": "import core; fn main()->List<Int>{map([1,2,3],fn(x){x*2})}",
+    "expected": [
+      2,
+      4,
+      6
+    ]
+  },
+  {
+    "id": "stdlib-filter",
+    "source": "import core; fn main()->List<Int>{filter([1,2,3,4],fn(x){x%2==0})}",
+    "expected": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "stdlib-fold",
+    "source": "import core; fn main()->Int{fold([1,2,3],0,fn(a,b){a+b})}",
+    "expected": 6
+  },
+  {
+    "id": "stdlib-empty-map",
+    "source": "import core; fn main()->List<Text>{map([],fn(x:Int){toText(x)})}",
+    "expected": []
+  },
+  {
+    "id": "stdlib-first",
+    "source": "import core; fn main()->Int{match first([42]){Some(n)=>n,None=>0}}",
+    "expected": 42
+  },
+  {
+    "id": "stdlib-divide-ok",
+    "source": "import core; fn main()->Result<Int,Text>{divide(8,2)}",
+    "expected": {
+      "tag": "Ok",
+      "args": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "stdlib-divide-err",
+    "source": "import core; fn main()->Result<Int,Text>{divide(8,0)}",
+    "expected": {
+      "tag": "Err",
+      "args": [
+        "division by zero"
+      ]
+    }
+  },
+  {
+    "id": "import-once",
+    "source": "import core; import core; fn main()->Int{identity(3)}",
+    "expected": 3
+  },
+  {
+    "id": "import-module",
+    "source": "import helper; fn main()->Int{inc(2)}",
+    "expected": 3,
+    "modules": {
+      "helper": "fn inc(x:Int)->Int{x+1}"
+    }
+  },
+  {
+    "id": "generic-rigid",
+    "source": "fn bad<T>(x:T)->T{1} fn main()->Int{bad(2)}",
+    "error": "type"
+  },
+  {
+    "id": "generic-return",
+    "source": "fn bad<T>(x:T)->Int{x} fn main()->Int{bad(2)}",
+    "error": "type"
+  },
+  {
+    "id": "generic-ambiguous",
+    "source": "type Option<T>=None | Some(T); fn main()->Int{let x=None;1}",
+    "error": "parse"
+  },
+  {
+    "id": "generic-ambiguous-nullary",
+    "source": "type Option<T> = None | Some(T); fn main()->Int{let x=None;1}",
+    "error": "type"
+  },
+  {
+    "id": "generic-wrong-arity",
+    "source": "type Box<T> = {x:T}; fn main()->Box{{x:1}}",
+    "error": "type"
+  },
+  {
+    "id": "generic-duplicate",
+    "source": "fn id<T,T>(x:T)->T{x} fn main()->Int{id(1)}",
+    "error": "name"
+  },
+  {
+    "id": "variant-wrong-constructor",
+    "source": "type O = N | S(Int); fn main()->O{S(true)}",
+    "error": "type"
+  },
+  {
+    "id": "variant-non-exhaustive",
+    "source": "type O = N | S(Int); fn main()->Int{match N {N=>0}}",
+    "error": "type"
+  },
+  {
+    "id": "variant-pattern-arity",
+    "source": "type O = N | S(Int); fn main()->Int{match N {N=>0,S()=>1}}",
+    "error": "type"
+  },
+  {
+    "id": "variant-wrong-type",
+    "source": "type O = N | S(Int); type P = Q; fn main()->P{N}",
+    "error": "type"
+  },
+  {
+    "id": "variant-constructor-conflict",
+    "source": "type O = N; type P = N; fn main()->Int{1}",
+    "error": "name"
+  },
+  {
+    "id": "variant-invalid-pattern",
+    "source": "type O = N | S(Int); type P = Q; fn main()->Int{match N {Q=>0,_=>1}}",
+    "error": "type"
+  },
+  {
+    "id": "recursive-alias",
+    "source": "type R = {next:R}; fn main()->Int{1}",
+    "error": "type"
+  },
+  {
+    "id": "unknown-type",
+    "source": "fn main()->Mystery{1}",
+    "error": "name"
+  },
+  {
+    "id": "closure-arity",
+    "source": "fn main()->Int{let f=fn(x:Int){x};f()}",
+    "error": "type"
+  },
+  {
+    "id": "closure-scope",
+    "source": "fn main()->Int{let f=fn(x:Int){x};x}",
+    "error": "name"
+  },
+  {
+    "id": "global-init-call",
+    "source": "fn f()->Int{3} let g=f(); fn main()->Int{g}",
+    "error": "name"
+  },
+  {
+    "id": "missing-module",
+    "source": "import missing; fn main()->Int{1}",
+    "error": "name"
+  },
+  {
+    "id": "module-cycle",
+    "source": "import a; fn main()->Int{1}",
+    "error": "name",
+    "modules": {
+      "a": "import b;",
+      "b": "import a;"
+    }
+  },
+  {
+    "id": "module-conflict",
+    "source": "import helper; fn inc(x:Int)->Int{x} fn main()->Int{inc(3)}",
+    "error": "name",
+    "modules": {
+      "helper": "fn inc(x:Int)->Int{x+1}"
+    }
+  },
+  {
+    "id": "cap-granted",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit uses {Console}{Console.print(\"hello\")}",
+    "expected": null,
+    "console": true,
+    "stdout_log": [
+      "hello"
+    ]
+  },
+  {
+    "id": "cap-transitive",
+    "source": "capability Console { print(message:Text)->Unit; } fn log(x:Text)->Unit uses {Console}{Console.print(x)} fn main()->Unit uses {Console}{log(\"x\")}",
+    "expected": null,
+    "console": true,
+    "stdout_log": [
+      "x"
+    ]
+  },
+  {
+    "id": "cap-higher-order",
+    "source": "capability Console { print(message:Text)->Unit; } fn call(f:(Text)->Unit uses {Console})->Unit uses {Console}{f(\"hi\")} fn main()->Unit uses {Console}{call(Console.print)}",
+    "expected": null,
+    "console": true,
+    "stdout_log": [
+      "hi"
+    ]
+  },
+  {
+    "id": "cap-unused-decl",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Int{1}",
+    "expected": 1
+  },
+  {
+    "id": "cap-dead-branch-with-grant",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit uses {Console}{if false{Console.print(\"no\")}else{()}}",
+    "expected": null,
+    "console": true,
+    "stdout_log": []
+  },
+  {
+    "id": "cap-ungranted",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit uses {Console}{Console.print(\"hello\")}",
+    "error": "capability"
+  },
+  {
+    "id": "cap-undeclared",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit{Console.print(\"x\")}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-transitive-missing",
+    "source": "capability Console { print(message:Text)->Unit; } fn log()->Unit uses {Console}{Console.print(\"x\")} fn main()->Unit{log()}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-higher-order-missing",
+    "source": "capability Console { print(message:Text)->Unit; } fn call(f:(Text)->Unit)->Unit{f(\"x\")} fn main()->Unit uses {Console}{call(Console.print)}",
+    "error": "type",
+    "console": true
+  },
+  {
+    "id": "cap-lambda-missing",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit uses {Console}{let f=fn(){Console.print(\"x\")};f()}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-dead-branch-static",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit{if false{Console.print(\"x\")}else{()}}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-missing-method",
+    "source": "capability Console { other(x:Text)->Unit; } fn main()->Unit uses {Console}{Console.other(\"x\")}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-signature-mismatch",
+    "source": "capability Console { print(x:Int)->Unit; } fn main()->Unit uses {Console}{Console.print(1)}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-unknown-effect",
+    "source": "fn main()->Unit uses {Unknown}{()}",
+    "error": "name"
+  },
+  {
+    "id": "cap-duplicate-decl",
+    "source": "capability Console { print(message:Text)->Unit; } capability Console { print(message:Text)->Unit; } fn main()->Int{1}",
+    "error": "name"
+  },
+  {
+    "id": "cap-record-escape",
+    "source": "capability Console { print(message:Text)->Unit; } fn main()->Unit{let r={f:Console.print}; r.f(\"x\")}",
+    "error": "capability",
+    "console": true
+  },
+  {
+    "id": "cap-generic-escape",
+    "source": "capability Console { print(message:Text)->Unit; } fn id<T>(x:T)->T{x} fn main()->Unit{let f=id(Console.print);f(\"x\")}",
+    "error": "capability",
+    "console": true
+  }
+]
